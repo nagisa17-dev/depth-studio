@@ -2,13 +2,17 @@
 
 Depth Studio turns video into a depth-map video on Apple Silicon Macs. A Swift engine runs Depth Anything V2 Small through Core ML. The Electron interface previews the input and output, with controls for depth colors, smoothing, and compute units. The app processes videos locally after the model is installed.
 
-## Sample
+![Depth Studio on macOS with the original clip on the left, the Inferno depth map in the center, and conversion settings on the right](docs/samples/depth-studio.png)
 
-| Synthetic input | Depth output |
-| --- | --- |
-| [Five-second input video](docs/samples/sample_input.mp4) | [Result using the inferno palette](docs/samples/sample_depth.mp4) |
+## Try the sample
 
-The source is the `cfr24` profile in the included fixture generator. Both clips are 640 × 360. The output is encoded as H.264 MP4 at 30 fps.
+The two previews show the same instant in a five-second synthetic clip. Follow the white square in the input and the bright yellow square in the depth map.
+
+1. Click **영상 선택…** and choose the [sample input](docs/samples/sample_input.mp4).
+2. Click **찾아보기…** to choose an output file. Select **768** and **Inferno**, then click **Start**.
+3. Enable **입력/출력 동시 재생** to play the previews together. Compare your result with the [sample depth video](docs/samples/sample_depth.mp4).
+
+Both clips are 640 × 360. The input runs at 24 fps and the H.264 output runs at 30 fps.
 
 ## Build and run
 
