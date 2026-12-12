@@ -1,7 +1,7 @@
 # macOS arm64용 electron-builder 패키징 설정.
 appId: com.depthstudio.app
 productName: Depth Anything Video Studio
-copyright: Copyright (C) 2026
+copyright: Copyright (C) 2026 Depth Studio contributors
 
 directories:
   output: release
@@ -22,6 +22,8 @@ extraResources:
     to: models/model-manifest.json
   - from: ../resources/licenses
     to: licenses
+  - from: ../LICENSE
+    to: licenses/GPL-3.0-only.txt
 
 mac:
   category: public.app-category.video

@@ -60,3 +60,13 @@ Run `bash scripts/package-app.sh` from the root. It builds and tests the native 
 - The output contains the depth video. Audio, HDR inputs, and inputs with non-square pixels are unsupported.
 - The native engine reads and writes video with AVFoundation, runs model predictions with Core ML, and applies temporal smoothing and a depth color palette. The desktop app sends commands and receives progress over local IPC.
 - Model artifacts are fetched and checked against the [SHA-256 manifest](resources/models/model-manifest.json). Model attribution and license are in the [model notice](resources/licenses/NOTICE.md).
+
+## License
+
+Copyright © 2026 Depth Studio contributors. The desktop app and Swift engine are
+licensed under the [GNU General Public License, version 3 only](LICENSE)
+(`GPL-3.0-only`). The software comes without warranty.
+
+If you distribute a build, provide its corresponding source under the GPL.
+The Depth Anything V2 Small Core ML model is distributed under
+[Apache 2.0](resources/licenses/LICENSE-Apache-2.0.txt).
