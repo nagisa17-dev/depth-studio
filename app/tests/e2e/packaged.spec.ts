@@ -13,7 +13,7 @@
 //   실질적인 "있다/없다" 판정은 job 진행 중 반복 폴링한 `lsof -i` 결과를 우리 프로세스 이름으로 필터링해 사용한다.
 // - 그래도 이것은 폴링 스냅숏이며 진짜 네트워크 차단(sudo 필요)이 아니다 — "관찰 증거"이지 강제 검증이 아니다.
 import { execFile, spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -211,6 +211,7 @@ test.describe('depth-studio 패키징 .app E2E', () => {
       (lsofMatches.length > 0 ? lsofMatches.join('\n') : '(해당 없음 — 폴링 스냅숏 동안 원격 소켓 없음)') +
       '\n'
 
+    mkdirSync(path.dirname(EVIDENCE_OUTPUT_PATH), { recursive: true })
     writeFileSync(EVIDENCE_OUTPUT_PATH, header)
 
     // 실질적 판정: lsof 폴링에서 잡힌 줄 중 사설/루프백이 아닌 원격 목적지로 보이는 게 있으면 실패시킨다.
