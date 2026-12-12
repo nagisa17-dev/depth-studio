@@ -1,0 +1,30 @@
+# 비밀·환경 (root §10 — .env는 절대 커밋 금지)
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+
+# Swift
+.build/
+.swiftpm/
+
+# 모델 바이너리 (fetch-model.sh + manifest로 재현 — CLAUDE.md 규칙)
+resources/models/*.mlpackage/
+resources/models/*.mlmodelc/
+
+# 픽스처·벤치 산출물 (생성기로 재현)
+fixtures/*.mp4
+bench-results/
+*.partial.mp4
+
+# 로그·산출물
+*.log
+logs/
+
+# OS
+.DS_Store

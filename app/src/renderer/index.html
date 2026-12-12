@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- renderer 진입 HTML — CSP는 electron_architecture.md §1 그대로, 외부 폰트/CDN 없음(완전 오프라인) -->
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; media-src 'self' depthmedia:; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Depth Anything Video Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

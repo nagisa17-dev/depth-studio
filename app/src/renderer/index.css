@@ -1,0 +1,452 @@
+/* 다크 테마 전역 스타일 — CSS 변수 + Grid, 키보드 포커스/대비 (depth_plan.md Phase 3 체크리스트) */
+
+:root {
+  --color-bg: #0b0d10;
+  --color-surface: #14171c;
+  --color-surface-alt: #1b1f26;
+  --color-border: #2a2f38;
+  --color-text: #e6e9ef;
+  --color-text-dim: #9aa3b2;
+  --color-accent: #4da3ff;
+  --color-accent-strong: #7cc0ff;
+  --color-success: #33c17c;
+  --color-warning: #e0a95a;
+  --color-danger: #ef6b6b;
+  --radius: 8px;
+  --gap: 16px;
+  --focus-outline: 2px solid var(--color-accent-strong);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 오프라인 필수 — 외부 폰트/CDN 참조 없음, 시스템 폰트 스택만 사용 */
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-accent-strong);
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- 헤더 ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 10px 20px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.app-header__product-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+.badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-dim);
+}
+
+.app-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--color-text-dim);
+}
+
+.app-header__accel strong {
+  color: var(--color-text);
+}
+
+.app-header__sync-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ---------- 본문 3열 ---------- */
+
+.app-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(280px, 340px);
+  gap: 1px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-bg);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.column__heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dim);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.dropzone {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  text-align: center;
+  padding: 16px;
+}
+
+.dropzone[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.dropzone__placeholder {
+  color: var(--color-text-dim);
+  font-size: 13px;
+  margin: 0;
+}
+
+.preview-video,
+.preview-image {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  border-radius: var(--radius);
+  background: #000;
+  object-fit: contain;
+}
+
+.output-stage {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.output-column__note {
+  font-size: 12px;
+  color: var(--color-text-dim);
+  margin: 0;
+}
+
+.metadata-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.metadata-list div {
+  display: contents;
+}
+
+.metadata-list dt {
+  color: var(--color-text-dim);
+}
+
+.metadata-list dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 버튼 ---------- */
+
+.button {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover {
+  border-color: var(--color-accent);
+}
+
+.button--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #06131f;
+}
+
+.button--danger {
+  background: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.button--link {
+  background: none;
+  border: none;
+  color: var(--color-accent-strong);
+  padding: 4px 0;
+}
+
+/* ---------- 설정 패널 ---------- */
+
+.settings-group {
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.settings-group h3 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dim);
+}
+
+.settings-group__path {
+  margin: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-group__fixed-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+
+.settings-advanced summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+
+.radio-group {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.radio-group legend {
+  font-size: 12px;
+  color: var(--color-text-dim);
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+.radio-group__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settings-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-dim);
+}
+
+.settings-slider input[type='range'] {
+  width: 100%;
+}
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+  margin-top: auto;
+}
+
+.action-row .button {
+  flex: 1;
+}
+
+/* ---------- 상태바 ---------- */
+
+.status-bar {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-bar__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.2s ease;
+}
+
+.status-bar__phase {
+  font-size: 12px;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.status-bar__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.status-bar__stats div {
+  display: flex;
+  gap: 6px;
+}
+
+.status-bar__stats dt {
+  color: var(--color-text-dim);
+}
+
+.status-bar__stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.status-bar__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 12px;
+}
+
+.status-bar__log {
+  font-size: 12px;
+}
+
+.log-panel {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 8px;
+  max-height: 140px;
+  overflow-y: auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 11px;
+}
+
+.log-panel__empty {
+  color: var(--color-text-dim);
+}
+
+.log-panel__line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1px 0;
+}
+
+.log-panel__line--warning {
+  color: var(--color-warning);
+}
+
+.log-panel__line--error {
+  color: var(--color-danger);
+}

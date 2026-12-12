@@ -1,0 +1,53 @@
+# macOS arm64용 electron-builder 패키징 설정.
+appId: com.depthstudio.app
+productName: Depth Anything Video Studio
+copyright: Copyright (C) 2026
+
+directories:
+  output: release
+  buildResources: build-resources
+
+files:
+  - out/**/*
+  - package.json
+
+# 엔진 실행 파일·모델·라이선스는 ASAR 밖(extraResources)에 둔다 — Swift 실행 파일은 asar 안에서 실행할 수
+# 없고, 모델 파일은 Core ML이 파일시스템 경로로 직접 열어야 한다.
+extraResources:
+  - from: ../native/DepthEngine/.build/release/DepthEngineCLI
+    to: engine/depth-engine
+  - from: ../resources/models/DepthAnythingV2SmallF16.mlmodelc
+    to: models/DepthAnythingV2SmallF16.mlmodelc
+  - from: ../resources/models/model-manifest.json
+    to: models/model-manifest.json
+  - from: ../resources/licenses
+    to: licenses
+
+mac:
+  category: public.app-category.video
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: dir
+      arch:
+        - arm64
+  # 이 머신에는 Developer ID 인증서가 없다 — 서명은 package-app.sh가 codesign -s -(ad-hoc)으로 직접 한다.
+  # electron-builder 자체 서명은 끈다(identity: null). 공증 없음, 이 머신 로컬 실행 전용(A10).
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+
+dmg:
+  # 재현성 있는 최소 DMG — 배경 이미지 없이 Applications 심볼릭 링크만 둔다.
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# extraResources 복사 후 실행 파일 비트(0755)를 강제한다 — electron-builder가 복사 중 실행 비트를 지우는
+# 경우가 있어(특히 rename을 동반하는 복사) 명시적으로 재확인/재부여한다.
+afterPack: scripts/after-pack.cjs

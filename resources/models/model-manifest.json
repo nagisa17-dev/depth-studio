@@ -1,0 +1,16 @@
+{
+  "model": "DepthAnythingV2SmallF16",
+  "source": "https://huggingface.co/apple/coreml-depth-anything-v2-small",
+  "license": "apache-2.0",
+  "note": "해시는 소스 .mlpackage 파일 기준. 컴파일 산출물(.mlmodelc)은 OS/컴파일러 종속이라 해시하지 않는다 (synthesis A1).",
+  "files": {
+    "DepthAnythingV2SmallF16.mlpackage/Manifest.json": "2883ae290c48fe916dc5ececac03a7d847fa277165a49ef5652fa1d2b9cb55f7",
+    "DepthAnythingV2SmallF16.mlpackage/Data/com.apple.CoreML/model.mlmodel": "44ac97a3efcfd52113183fb2862ff59cd0368e9ec2e30a90a54980dd11407042",
+    "DepthAnythingV2SmallF16.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "fa60d9b6a155734f59029ebb882fd54e549bfaee3539c1a9cbd2cbbab64a0fed"
+  },
+  "measured_io": {
+    "input": { "name": "image", "format": "BGRA(Color)", "width": 518, "height": 392 },
+    "output": { "name": "depth", "format": "kCVPixelFormatType_OneComponent16Half (fourcc L00h)", "width": 518, "height": 392 },
+    "note2": "코드는 modelDescription 런타임 검사 기준. 이 값은 2026-07-19 실측 참고값."
+  }
+}
